@@ -72,27 +72,16 @@ export const Header = ({
         />
 
         {/* Brand Logo */}
-        <Link to="/" className="relative z-10 flex items-center gap-3 sm:gap-4 group flex-shrink-0">
+        <Link
+          to="/"
+          className="relative z-10 flex items-center group flex-shrink-0"
+          aria-label="Aswan Nature Home"
+        >
           <img
-            src="/assets/logo-official.png"
-            alt="Aswan Nature Logo"
-            className="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform drop-shadow-xs"
+            src="/assets/logo-brand.png"
+            alt="Aswan Nature"
+            className="h-10 sm:h-12 w-auto max-w-[170px] sm:max-w-[210px] object-contain object-left rtl:object-right group-hover:scale-[1.03] transition-transform duration-200 drop-shadow-xs"
           />
-          <span
-            dir="ltr"
-            className={`text-lg sm:text-xl tracking-tight font-medium flex items-baseline transition-all duration-300 ease-out ${
-              effectiveScrolled ? 'text-[#16241B]' : 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]'
-            }`}
-          >
-            aswan
-            <span
-              className={`font-bold transition-all duration-300 ease-out ${
-                effectiveScrolled ? 'text-[#13231B]' : 'text-white'
-              }`}
-            >
-              nature<span className="text-[#2BE019]">.</span>
-            </span>
-          </span>
         </Link>
 
         {/* Desktop Navigation */}

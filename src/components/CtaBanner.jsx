@@ -34,7 +34,7 @@ export const CtaBanner = ({
         {/* Official Brand Logo */}
         <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
           <img
-            src="/assets/logo-official.png"
+            src="/assets/Logo Aswan Nature-16.png"
             alt="Aswan Nature Logo"
             className="w-16 h-16 object-contain drop-shadow-md" />
           

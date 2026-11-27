@@ -18,15 +18,16 @@ export const Footer = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
           {/* Column 1: Logo & Description (4 cols) */}
           <div className="lg:col-span-4 max-w-sm">
-            <Link to="/" className="flex items-center gap-3 mb-6 group inline-flex">
+            <Link
+              to="/"
+              className="mb-6 group inline-flex items-center"
+              aria-label="Aswan Nature Home"
+            >
               <img
-                src="/assets/logo-official.png"
-                alt="Aswan Nature Logo"
-                className="w-10 h-10 object-contain group-hover:scale-105 transition-transform drop-shadow"
+                src="/assets/logo-brand.png"
+                alt="Aswan Nature"
+                className="h-11 sm:h-12 w-auto max-w-[200px] object-contain object-left rtl:object-right group-hover:scale-[1.03] transition-transform duration-200 drop-shadow"
               />
-              <span className="font-medium text-xl tracking-tight text-white flex items-baseline">
-                aswan<span className="font-bold">nature<span className="text-[#2BE019]">.</span></span>
-              </span>
             </Link>
 
             <p className="text-sm text-[#A2B6A7] leading-relaxed mb-6">

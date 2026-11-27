@@ -188,8 +188,8 @@ export const toursData = {
   'reservoir-tour': {
     id: 'reservoir-tour',
     aliasId: 'aswan-reservoir',
-    title: 'Reservoir Tour',
-    titleAr: 'جولة خزان أسوان',
+    title: 'Aswan Reservoir Birds Tour',
+    titleAr: 'جولة طيور خزان أسوان',
     category: 'avian',
     categoryLabelEn: 'Avian Tours',
     categoryLabelAr: 'جولات رصد الطيور',

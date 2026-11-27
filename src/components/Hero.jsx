@@ -1,24 +1,67 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, Play } from 'lucide-react';
 
 export const Hero = ({ onExploreTours, currentLang = 'EN' }) => {
   const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const videoRef = useRef(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+
+    const handleChange = (e) => {
+      setPrefersReducedMotion(e.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      if (prefersReducedMotion) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play().catch(() => {
+          // Autoplay handled by browser fallback
+        });
+      }
+    }
+  }, [prefersReducedMotion]);
 
   return (
     <section id="hero" className="relative min-h-screen h-[100dvh] bg-[#2c281a] text-white isolate overflow-hidden flex flex-col justify-between">
-      {/* Background Nile Boat & Flying Birds in Aswan Image (mirrors dynamically based on language direction) */}
-      <img
-        className={`absolute inset-0 w-full h-full object-cover -z-30 transition-transform duration-700 ease-in-out ${
-          currentLang === 'AR' ? 'scale-x-[-1]' : 'scale-x-100'
-        }`}
-        src="/assets/hero-aswan-nile.webp"
-        srcSet="/assets/hero-aswan-nile.webp 1280w, /assets/hero-aswan-nile-2x.webp 2560w"
-        sizes="100vw"
-        alt="Nile boat tour and flying birds in Aswan"
-        fetchPriority="high"
-        decoding="async"
-        style={{ objectPosition: '78% 30%' }}
-      />
+      {/* Background Cloudinary Video with Poster Image Fallback */}
+      {!prefersReducedMotion ? (
+        <video
+          ref={videoRef}
+          className="absolute inset-0 w-full h-full object-cover -z-30 pointer-events-none"
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/assets/hero-aswan-nile-2x.webp"
+        >
+          <source
+            src="https://res.cloudinary.com/wkfrf9ph/video/upload/v1795725680/portfolio_Abdulrahman.mp4"
+            type="video/mp4"
+          />
+        </video>
+      ) : (
+        <img
+          className={`absolute inset-0 w-full h-full object-cover -z-30 transition-transform duration-700 ease-in-out ${
+            currentLang === 'AR' ? 'scale-x-[-1]' : 'scale-x-100'
+          }`}
+          src="/assets/hero-aswan-nile.webp"
+          srcSet="/assets/hero-aswan-nile.webp 1280w, /assets/hero-aswan-nile-2x.webp 2560w"
+          sizes="100vw"
+          alt="Nile boat tour and flying birds in Aswan"
+          fetchPriority="high"
+          decoding="async"
+          style={{ objectPosition: '78% 30%' }}
+        />
+      )}
       
       {/* Dynamic atmospheric gradient shade matching reading direction */}
       <div
@@ -59,7 +102,7 @@ export const Hero = ({ onExploreTours, currentLang = 'EN' }) => {
         </p>
 
         {/* Hero Action Buttons */}
-        <div className="flex items-center gap-5 sm:gap-7 mt-7 sm:mt-8 rtl:gap-4">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-7 mt-7 sm:mt-8 rtl:gap-4">
           <button
             onClick={onExploreTours}
             className="inline-flex items-center justify-center gap-3 sm:gap-4 px-6 sm:px-7 py-3.5 sm:py-4 bg-[#1EAA13] hover:bg-[#18930F] text-white font-bold text-sm sm:text-[14px] rounded-xl leading-normal whitespace-nowrap min-h-[48px] sm:min-h-[50px] shadow-lg shadow-[#1EAA13]/25 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"

@@ -93,14 +93,14 @@ export const BookingModal = ({
                 className="w-full bg-[#F6FAF4] border border-[#DEE6DB] rounded-xl px-4 py-3 text-sm text-[#142318] font-medium focus:ring-2 focus:ring-[#2BE019] focus:outline-none"
                 required>
                 
-                  <option value="Nile Birds Tour">
-                    {currentLang === 'AR' ? 'جولة طيور النيل (٣ ساعات · جزر الشلال الأول)' : 'Nile Birds Tour (3 hours · First Cataract Islands)'}
+                  <option value="Nile Tour">
+                    {currentLang === 'AR' ? 'Nile Tour — جولة النيل (ساعتان · جزر الشلال الأول)' : 'Nile Tour (2 Hours · First Cataract & West Suhail)'}
                   </option>
                   <option value="Aswan Reservoir Birds Tour">
-                    {currentLang === 'AR' ? 'جولة طيور خزان أسوان (٣ ساعات · السد وخزان أسوان)' : 'Aswan Reservoir Birds Tour (3 hours · Old & High Dam)'}
+                    {currentLang === 'AR' ? 'Aswan Reservoir Birds Tour — جولة طيور خزان أسوان' : 'Aswan Reservoir Birds Tour (Nature & Birdwatching Discovery)'}
                   </option>
-                  <option value="Special Birding Tours">
-                    {currentLang === 'AR' ? 'جولات رصد الطيور الخاصة (٦ ساعات · مسار مخصص)' : 'Special Birding Tours (6 hours · Tailored Experience)'}
+                  <option value="Special Tour">
+                    {currentLang === 'AR' ? 'Special Tour — الجولة الخاصة (٦ ساعات · رصد وغداء ونشاط إضافي)' : 'Special Tour (6 Hours · Private Adventure & Custom Activity)'}
                   </option>
                   <option value="Pharaohs Birds Alive Signature">
                     {currentLang === 'AR' ? 'طيور الفراعنة حية (تجربة استثنائية حصرية)' : 'Pharaohs Birds Alive Signature Experience'}
